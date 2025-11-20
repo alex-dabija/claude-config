@@ -14,7 +14,7 @@ def main [] {
             url: "git@github.com:glittercowboy/taches-cc-resources.git"
             directories: [
                 "skills/create-agent-skills"
-                "commands/create-slash-commands"
+                "skills/create-slash-commands"
             ]
             files: [
                 "commands/heal-skill.md"
