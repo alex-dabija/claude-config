@@ -17,8 +17,10 @@ def main [] {
                 "skills/create-slash-commands"
             ]
             files: [
+                "commands/audit-skill.md"
+                "commands/audit-slash-command.md"
+                "commands/create-slash-command.md"
                 "commands/heal-skill.md"
-                "commands/run-prompt.md"
             ]
         }
         # Add more repositories here:
