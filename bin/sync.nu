@@ -15,12 +15,14 @@ def main [] {
             directories: [
                 "skills/create-agent-skills"
                 "skills/create-slash-commands"
+                "skills/create-subagents"
             ]
             files: [
                 "commands/audit-skill.md"
                 "commands/audit-slash-command.md"
                 "commands/create-agent-skill.md"
                 "commands/create-slash-command.md"
+                "commands/create-subagent.md"
                 "commands/heal-skill.md"
             ]
         }
