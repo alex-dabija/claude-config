@@ -19,6 +19,7 @@ def main [] {
             files: [
                 "commands/audit-skill.md"
                 "commands/audit-slash-command.md"
+                "commands/create-agent-skill.md"
                 "commands/create-slash-command.md"
                 "commands/heal-skill.md"
             ]
