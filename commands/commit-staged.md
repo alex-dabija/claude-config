@@ -17,7 +17,7 @@ If the user provided arguments (`$ARGUMENTS`), use them as context or hints when
 4. Compose a commit message following the Conventional Commits specification:
    - Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
    - Format: `type(scope): description` — scope is optional but prefer it if recent commits use scopes
-   - For breaking changes, add `!` after the type/scope (e.g., `feat!: ...`) and optionally a `BREAKING CHANGE:` footer
+   - For breaking changes, add an exclamation mark after the type/scope (e.g. `feat!: ...`), and optionally a `BREAKING CHANGE:` footer
    - Infer the scope from the area of the codebase being changed and the conventions in recent commits
    - Keep the first line under 72 characters
    - Match the style and tone of recent commits in this repo
