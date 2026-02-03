@@ -13,6 +13,7 @@
       imports = [
         ./nix/packages.nix
         ./nix/overlays.nix
+        ./nix/checks.nix
       ];
     };
 }
