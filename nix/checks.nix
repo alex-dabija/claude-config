@@ -1,6 +1,5 @@
-{ ... }:
-{
-  perSystem = { self', ... }: {
+{...}: {
+  perSystem = {self', ...}: {
     checks.package = self'.packages.default;
   };
 }
