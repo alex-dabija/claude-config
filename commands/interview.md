@@ -33,7 +33,7 @@ Don't ask obvious questions. Dig into the hard parts they might not have conside
 
 Keep interviewing until you've covered everything substantive. Then write a SPEC.md file that captures:
 
-- Project overview and goals
+- Project overview, description and goals
 - Key decisions made during the interview
 - Technical approach and architecture
 - Open questions and areas needing further exploration
