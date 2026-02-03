@@ -10,6 +10,8 @@ Comprehensively audit and update all project documentation to ensure accuracy, c
 This command:
 - Synchronizes documentation with actual code state
 - Reorganizes docs into Diataxis quadrant folders
+- Generates architecture documentation with Mermaid diagrams
+- Extracts and reorganizes architecture content from CLAUDE.md/README
 - Removes stale content referencing removed features
 - Updates internal links when files are moved
 </objective>
@@ -21,6 +23,10 @@ Existing documentation:
 
 Project type detection:
 !`ls -1 package.json Cargo.toml pyproject.toml go.mod Makefile *.cabal 2>/dev/null | head -5`
+
+Architecture indicators:
+!`ls -1 flake.nix docker-compose.yml docker-compose.yaml k8s/ kubernetes/ 2>/dev/null | head -5`
+!`ls -d */ 2>/dev/null | head -15`
 </context>
 
 <diataxis_framework>
@@ -75,6 +81,45 @@ Compare documentation against actual code state:
    - Missing how-to guides for common tasks
 </step_2>
 
+<step_2b name="architecture_analysis">
+Analyze and document the project's architecture:
+
+1. **Pattern detection**
+   - Identify build system (Nix flake, Make, npm scripts, Cargo workspace, etc.)
+   - Detect project structure (monorepo, microservices, modular monolith, plugin architecture)
+   - Recognize framework conventions (Rails, Django, Next.js, Express, etc.)
+   - See `<architecture_patterns>` for detection heuristics
+
+2. **Architecture extraction**
+   - Find existing architecture docs in CLAUDE.md, README.md, and other files
+   - Identify content to extract: system overviews, component descriptions, data flows
+   - Note inline rationale and design decisions worth preserving
+   - Plan extraction without breaking source file coherence
+
+3. **Architecture documentation**
+   Create focused documents based on project complexity:
+
+   ```
+   docs/
+   ├── explanation/
+   │   └── architecture-overview.md    # High-level design, rationale, concepts
+   └── reference/
+       ├── directory-structure.md      # Folder organization with purposes
+       ├── component-relationships.md  # Module/service interactions
+       └── data-flow.md               # How data moves through the system
+   ```
+
+   - Use Mermaid diagrams for visual representation (see `<mermaid_guidelines>`)
+   - Include inline rationale explaining "why" alongside "what"
+   - Link to CODEBASE_MAP.md if it exists (complements, doesn't duplicate)
+   - Scale depth to project complexity (simple projects may only need overview)
+
+4. **Content placement**
+   - Conceptual content (why, rationale, concepts) → `docs/explanation/`
+   - Factual content (specs, structure, APIs) → `docs/reference/`
+   - When content is mixed, prefer explanation/ and link to reference/
+</step_2b>
+
 <step_3 name="reorganization">
 Apply Diataxis folder structure:
 
@@ -125,6 +170,10 @@ Output a brief report of changes made:
 Documentation Update Summary
 ============================
 
+Architecture documentation:
+- [list architecture docs created]
+- Patterns detected: [build system, project structure, framework]
+
 Files created:
 - [list new files]
 
@@ -134,6 +183,9 @@ Files updated:
 Files moved:
 - [old path] -> [new path]
 
+Content extracted:
+- [source file] -> [destination file] (what was extracted)
+
 Files deleted:
 - [list removed files]
 
@@ -142,6 +194,221 @@ Remaining gaps (manual attention needed):
 ```
 </step_5>
 </process>
+
+<architecture_patterns>
+Detect architectural patterns by checking for indicator files:
+
+## Build Systems
+
+| Pattern | Indicators | Documentation Focus |
+|---------|------------|---------------------|
+| Nix Flake | `flake.nix`, `nix/` directory | Flake inputs, outputs, module structure |
+| Make | `Makefile`, `GNUmakefile` | Target descriptions, dependency graph |
+| npm/Node | `package.json` with scripts | Script purposes, dev vs prod commands |
+| Cargo Workspace | `Cargo.toml` with `[workspace]` | Crate relationships, feature flags |
+| Go Modules | `go.mod`, `go.work` | Module boundaries, internal packages |
+| Python | `pyproject.toml`, `setup.py` | Package structure, entry points |
+
+## Project Structures
+
+| Pattern | Indicators | Documentation Focus |
+|---------|------------|---------------------|
+| Monorepo | `packages/`, `apps/`, `libs/`, workspace config | Package purposes, shared dependencies |
+| Microservices | `docker-compose.yml`, `k8s/`, multiple Dockerfiles | Service boundaries, communication patterns |
+| Modular Monolith | Internal module directories with clear boundaries | Module responsibilities, allowed dependencies |
+| Plugin Architecture | `plugins/`, `extensions/`, plugin config | Extension points, plugin API |
+
+## Framework Conventions
+
+| Framework | Indicators | Documentation Focus |
+|-----------|------------|---------------------|
+| Rails | `app/`, `config/routes.rb`, `db/migrate/` | MVC structure, routing, migrations |
+| Django | `settings.py`, `urls.py`, app directories | App purposes, URL patterns, models |
+| Next.js | `pages/` or `app/`, `next.config.js` | Routing strategy, API routes, rendering |
+| Express/Fastify | Route files, middleware directories | Middleware stack, route organization |
+| React | `src/components/`, `src/hooks/` | Component hierarchy, state management |
+| CLI Tool | `bin/`, `commands/`, argument parsing | Command structure, subcommands |
+
+When multiple patterns are detected, document each layer appropriately.
+</architecture_patterns>
+
+<architecture_docs>
+Templates for architecture documentation files:
+
+## docs/explanation/architecture-overview.md
+
+```markdown
+# Architecture Overview
+
+Brief description of what this system does and its primary design goals.
+
+## Design Principles
+
+- Principle 1: [rationale]
+- Principle 2: [rationale]
+
+## System Context
+
+```mermaid
+flowchart LR
+    User --> System
+    System --> ExternalService
+    System --> Database
+```
+
+High-level description of how the system fits into its environment.
+
+## Key Components
+
+Overview of major components and their responsibilities.
+
+## Technology Choices
+
+| Choice | Rationale |
+|--------|-----------|
+| [Technology] | [Why it was chosen] |
+```
+
+## docs/reference/directory-structure.md
+
+```markdown
+# Directory Structure
+
+```mermaid
+flowchart TD
+    Root["/"] --> src
+    Root --> docs
+    Root --> tests
+    src --> components
+    src --> utils
+```
+
+| Directory | Purpose |
+|-----------|---------|
+| `src/` | Application source code |
+| `src/components/` | Reusable UI components |
+| `docs/` | Project documentation |
+| `tests/` | Test suites |
+```
+
+## docs/reference/component-relationships.md
+
+```markdown
+# Component Relationships
+
+## Dependency Graph
+
+```mermaid
+flowchart TD
+    A[Component A] --> B[Component B]
+    A --> C[Component C]
+    B --> D[Shared Utility]
+    C --> D
+```
+
+## Component Descriptions
+
+### Component A
+- **Purpose**: [description]
+- **Dependencies**: B, C
+- **Dependents**: [who uses this]
+
+### Component B
+- **Purpose**: [description]
+- **Dependencies**: D
+- **Dependents**: A
+```
+
+## docs/reference/data-flow.md
+
+```markdown
+# Data Flow
+
+## Request Lifecycle
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant API
+    participant Service
+    participant Database
+
+    User->>API: Request
+    API->>Service: Process
+    Service->>Database: Query
+    Database-->>Service: Results
+    Service-->>API: Response
+    API-->>User: Response
+```
+
+## Data Transformations
+
+Description of how data is transformed as it moves through the system.
+```
+</architecture_docs>
+
+<mermaid_guidelines>
+Best practices for generating Mermaid diagrams:
+
+## Diagram Types
+
+| Use Case | Diagram Type | Syntax |
+|----------|--------------|--------|
+| Component relationships | flowchart | `flowchart TD` or `flowchart LR` |
+| Request/response flows | sequence | `sequenceDiagram` |
+| State machines | state | `stateDiagram-v2` |
+| Class relationships | class | `classDiagram` |
+| Entity relationships | er | `erDiagram` |
+
+## Flowchart Direction
+
+- `TD` (top-down): Best for hierarchies, directory structures
+- `LR` (left-right): Best for pipelines, data flows
+- `BT` (bottom-up): Rarely needed
+- `RL` (right-left): Rarely needed
+
+## Naming Conventions
+
+```mermaid
+flowchart LR
+    %% Use descriptive IDs
+    UserInput[User Input] --> Validator
+    Validator --> |valid| Processor
+    Validator --> |invalid| ErrorHandler[Error Handler]
+```
+
+- Use PascalCase or descriptive IDs for nodes
+- Add labels in brackets for display names with spaces
+- Use edge labels for relationship descriptions
+
+## Complexity Guidelines
+
+- **Keep diagrams focused**: One concept per diagram
+- **Limit nodes**: 7-10 nodes maximum per diagram
+- **Split large diagrams**: Create multiple focused diagrams rather than one complex one
+- **Use subgraphs** for grouping related components:
+
+```mermaid
+flowchart TD
+    subgraph Frontend
+        UI[User Interface]
+        State[State Manager]
+    end
+    subgraph Backend
+        API
+        DB[(Database)]
+    end
+    UI --> API
+    State --> UI
+    API --> DB
+```
+
+## Style Notes
+
+- Prefer explicit relationships over implicit grouping
+- Include a brief text description alongside each diagram
+- Diagrams complement prose; don't replace explanations entirely
+</mermaid_guidelines>
 
 <link_handling>
 When updating internal links after file moves:
@@ -173,10 +440,15 @@ Do NOT modify these files/directories:
 - **Site generator configs**: mkdocs.yml, docusaurus.config.js, _config.yml, book.toml
 - **Build artifacts**: _site/, site/, build/, dist/, .docusaurus/
 - **Binary files**: Images, PDFs, archives
-- **CLAUDE.md files**: These have special purpose
 - **docs/CODEBASE_MAP.md**: Auto-generated by cartographer
 - **Lock files**: package-lock.json, yarn.lock, Cargo.lock
 - **Hidden directories**: .git/, .github/
+
+**Special handling for CLAUDE.md**:
+- Do NOT delete or fundamentally restructure CLAUDE.md files
+- DO extract architecture content (system overviews, component descriptions) into proper docs/
+- Leave CLAUDE.md with its core purpose: quick reference for AI assistants
+- Add links from CLAUDE.md to the new architecture docs where content was extracted
 
 When uncertain if a file is auto-generated, check for:
 - "DO NOT EDIT" or "AUTO-GENERATED" comments
@@ -190,6 +462,9 @@ Documentation update is complete when:
 - [ ] All existing docs audited for accuracy
 - [ ] Stale content removed or updated
 - [ ] Diataxis folder structure applied (if beneficial)
+- [ ] Architecture documentation created (scaled to project complexity)
+- [ ] Architecture content extracted from CLAUDE.md/README where appropriate
+- [ ] Mermaid diagrams included for visual architecture representation
 - [ ] All internal links working after any moves
 - [ ] README.md is concise with links to detailed docs
 - [ ] Summary report provided to user
@@ -210,4 +485,15 @@ Before completing, verify:
    - Examples are accurate and runnable
    - No references to removed features
    - Terminology consistent throughout
+
+4. **Architecture documentation**
+   - Diagrams accurately reflect current codebase structure
+   - Mermaid syntax is valid (proper node IDs, edge labels, directions)
+   - Architecture docs complement CODEBASE_MAP.md (if it exists) without duplicating
+   - Inline rationale explains "why" not just "what"
+
+5. **Extraction verification**
+   - Content extracted from CLAUDE.md/README is properly relocated
+   - Source files have links to new locations
+   - No orphaned or duplicated architecture content
 </verification>
