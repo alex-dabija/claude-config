@@ -9,9 +9,7 @@ Comprehensively audit and update all project documentation to ensure accuracy, c
 
 This command:
 - Synchronizes documentation with actual code state
-- Updates CHANGELOG.md from git history
 - Reorganizes docs into Diataxis quadrant folders
-- Creates missing standard documentation files
 - Removes stale content referencing removed features
 - Updates internal links when files are moved
 </objective>
@@ -20,12 +18,6 @@ This command:
 Existing documentation:
 !`find . -maxdepth 1 -name "*.md" -type f 2>/dev/null | head -20`
 !`ls -la docs/ 2>/dev/null | head -30`
-
-Git tags for changelog baseline:
-!`git tag --sort=-v:refname 2>/dev/null | head -5`
-
-Recent git history:
-!`git log --oneline -20 2>/dev/null`
 
 Project type detection:
 !`ls -1 package.json Cargo.toml pyproject.toml go.mod Makefile *.cabal 2>/dev/null | head -5`
@@ -53,17 +45,11 @@ Classification heuristics:
 Scan the project to build a complete picture:
 
 1. **Documentation inventory**
-   - Root docs: README.md, CONTRIBUTING.md, CHANGELOG.md, CODE_OF_CONDUCT.md
+   - Root docs: README.md
    - docs/ directory structure and contents
    - Any other .md files in the project
 
-2. **Git history analysis**
-   - Find latest tag: `git describe --tags --abbrev=0 2>/dev/null`
-   - If no tags: use first commit or HEAD~50 as baseline
-   - Get commits since baseline for changelog
-   - Identify changed/added/removed files
-
-3. **Codebase analysis**
+2. **Codebase analysis**
    - Entry points (main files, index files, CLI commands)
    - Public exports and APIs
    - Configuration files and their options
@@ -84,36 +70,12 @@ Compare documentation against actual code state:
    - Note docs that mix quadrants (candidates for splitting)
 
 3. **Gap analysis**
-   - Missing standard files (CONTRIBUTING, CODE_OF_CONDUCT)
    - Undocumented features or APIs
    - Missing tutorials for complex features
    - Missing how-to guides for common tasks
 </step_2>
 
-<step_3 name="changelog">
-Update CHANGELOG.md following Keep a Changelog format:
-
-1. **Parse commits since last tag**
-   ```bash
-   git log [last-tag]..HEAD --oneline
-   ```
-
-2. **Categorize changes**
-   - **Added**: New features (feat:, add, new, introduce)
-   - **Changed**: Modifications (change, update, modify, refactor)
-   - **Deprecated**: Soon-to-be-removed (deprecate)
-   - **Removed**: Removed features (remove, delete, drop)
-   - **Fixed**: Bug fixes (fix:, bug, patch, resolve)
-   - **Security**: Security fixes (security, vuln, CVE)
-
-3. **Update [Unreleased] section**
-   - Create CHANGELOG.md if missing
-   - Add/update [Unreleased] section at top
-   - Group entries by category
-   - Each entry: brief description with PR/commit reference if available
-</step_3>
-
-<step_4 name="reorganization">
+<step_3 name="reorganization">
 Apply Diataxis folder structure:
 
 1. **Create structure if needed**
@@ -135,9 +97,9 @@ Apply Diataxis folder structure:
    - Handle reference-style `[text][ref]` links
    - Update links in moved files
    - Update links in files that reference moved files
-</step_4>
+</step_3>
 
-<step_5 name="update">
+<step_4 name="update">
 Refresh existing documentation content:
 
 1. **Update README.md**
@@ -146,39 +108,17 @@ Refresh existing documentation content:
    - Link to docs/ for detailed content
    - Update badges, installation commands, examples
 
-2. **Update other root docs**
-   - CONTRIBUTING.md: Verify build/test/lint commands
-   - Ensure code examples actually work
-
-3. **Remove stale content**
+2. **Remove stale content**
    - Delete sections referencing removed features
    - Remove outdated examples
    - Update or remove broken internal links
 
-4. **Consistency pass**
+3. **Consistency pass**
    - Ensure terminology is consistent across docs
    - Verify cross-references are accurate
-</step_5>
+</step_4>
 
-<step_6 name="creation">
-Generate missing standard documentation:
-
-1. **Required files** (create if missing)
-   - CONTRIBUTING.md: Development setup, build commands, PR process
-   - CODE_OF_CONDUCT.md: Standard Contributor Covenant
-
-2. **Suggested files** (create based on gaps)
-   - Getting started tutorial
-   - Common task how-to guides
-   - Architecture explanation
-
-3. **Content generation**
-   - Use detected project specifics (build tools, test commands)
-   - Follow Diataxis principles for the target quadrant
-   - Include practical, working examples
-</step_6>
-
-<step_7 name="summary">
+<step_5 name="summary">
 Output a brief report of changes made:
 
 ```
@@ -197,57 +137,11 @@ Files moved:
 Files deleted:
 - [list removed files]
 
-Changelog entries added: [count]
-
 Remaining gaps (manual attention needed):
 - [any issues that couldn't be auto-resolved]
 ```
-</step_7>
+</step_5>
 </process>
-
-<changelog_format>
-Follow Keep a Changelog (https://keepachangelog.com):
-
-```markdown
-# Changelog
-
-All notable changes to this project will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-## [Unreleased]
-
-### Added
-- New feature description
-
-### Changed
-- Modification description
-
-### Deprecated
-- Soon-to-be-removed feature
-
-### Removed
-- Removed feature description
-
-### Fixed
-- Bug fix description
-
-### Security
-- Security fix description
-
-## [1.0.0] - YYYY-MM-DD
-
-### Added
-- Initial release features
-```
-
-Guidelines:
-- Most recent version at top
-- [Unreleased] section always present for upcoming changes
-- Link versions to git comparisons when possible
-- One line per change, imperative mood ("Add" not "Added")
-</changelog_format>
 
 <link_handling>
 When updating internal links after file moves:
@@ -282,7 +176,7 @@ Do NOT modify these files/directories:
 - **CLAUDE.md files**: These have special purpose
 - **docs/CODEBASE_MAP.md**: Auto-generated by cartographer
 - **Lock files**: package-lock.json, yarn.lock, Cargo.lock
-- **Hidden directories**: .git/, .github/ (except CONTRIBUTING templates)
+- **Hidden directories**: .git/, .github/
 
 When uncertain if a file is auto-generated, check for:
 - "DO NOT EDIT" or "AUTO-GENERATED" comments
@@ -295,10 +189,8 @@ Documentation update is complete when:
 
 - [ ] All existing docs audited for accuracy
 - [ ] Stale content removed or updated
-- [ ] CHANGELOG.md updated with recent changes
 - [ ] Diataxis folder structure applied (if beneficial)
 - [ ] All internal links working after any moves
-- [ ] Missing standard files created
 - [ ] README.md is concise with links to detailed docs
 - [ ] Summary report provided to user
 </success_criteria>
@@ -310,16 +202,11 @@ Before completing, verify:
    - Grep for markdown links and spot-check targets exist
    - Especially verify links in/to moved files
 
-2. **Changelog accuracy**
-   - Entries match actual commits
-   - Categories are appropriate
-   - No duplicate entries
-
-3. **File organization**
+2. **File organization**
    - Diataxis structure makes sense for this project
    - No orphaned files in wrong locations
 
-4. **Content quality**
+3. **Content quality**
    - Examples are accurate and runnable
    - No references to removed features
    - Terminology consistent throughout
