@@ -4,16 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This repository manages Claude Code configuration (skills, commands, agents, hooks) by syncing content from external git repositories using Nushell automation scripts.
+This repository manages Claude Code configuration (skills, commands, agents, hooks) by syncing content from external git repositories using Nushell automation scripts, packaged with a Nix flake.
 
 ## Commands
 
-### Sync from external repositories
 ```bash
-nu bin/sync.nu
+make              # Show available targets
+make sync         # Sync content from external repositories
+make fmt          # Format Nix files with Alejandra
+make check        # Run flake checks
+make build        # Build the default package
+make clean        # Remove result symlinks
+make all          # Run sync, fmt, check, build in sequence
 ```
-
-This clones configured external repos and copies specified directories/files into the local structure.
 
 ## Architecture
 
@@ -21,6 +24,7 @@ This clones configured external repos and copies specified directories/files int
 - `bin/` - Nushell automation scripts
 - `skills/` - Claude Code skills (synced from external repos)
 - `commands/` - Slash commands and prompts (synced from external repos)
+- `nix/` - Flake modules (packages, checks, formatter, overlays)
 
 ### Sync System
 
@@ -30,6 +34,13 @@ The sync script (`bin/sync.nu`) manages content synchronization:
 - Content is shallow-cloned to temp directories, copied to destinations, then cleaned up
 
 To add new sources, edit the `repos` configuration in `bin/sync.nu`.
+
+### Nix Flake
+
+The flake uses `flake-parts` with modules split across `nix/`:
+- `packages.nix` - Default package bundles skills and commands
+- `formatter.nix` - Alejandra for Nix formatting
+- `checks.nix` - Package validation
 
 ## Nushell Script Conventions
 
@@ -68,5 +79,6 @@ def my-function [name: string, count: int]: nothing -> string {
 
 ## Requirements
 
+- [Nix](https://nixos.org/) with flakes enabled
 - [Nushell](https://www.nushell.sh/)
 - Git SSH access to source repositories
