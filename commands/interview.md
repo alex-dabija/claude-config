@@ -1,7 +1,7 @@
 ---
 description: Interview me about a project idea to explore implementation details, edge cases, and tradeoffs
 argument-hint: brief description of what you want to build
-allowed-tools: AskUserQuestion, Write, Glob, Grep, Read, WebSearch, WebFetch
+allowed-tools: AskUserQuestion, Write, Glob, Grep, Read, WebSearch, WebFetch, Bash
 ---
 
 The user wants to build: $ARGUMENTS
