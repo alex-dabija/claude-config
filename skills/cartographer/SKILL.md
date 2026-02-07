@@ -38,10 +38,8 @@ First, check if `docs/CODEBASE_MAP.md` already exists:
 Run the scanner script to get an overview:
 
 ```bash
-${CLAUDE_PLUGIN_ROOT}/skills/cartographer/scripts/scan-codebase.py . --format json
+@scan-codebase@/bin/scan-codebase . --format json
 ```
-
-**Note:** The script uses a nix-shell shebang that auto-provides Python and tiktoken — no manual install needed.
 
 The output provides:
 - Complete file tree with token counts per file
