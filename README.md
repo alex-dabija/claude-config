@@ -8,6 +8,11 @@ Repository for managing Claude Code configuration including skills, commands, ag
 - `commands/` - Slash commands and prompts
 - `bin/` - Automation scripts (Nushell)
 
+### External Sources
+
+- `skills/cartographer/` — from [cartographer-project/cartographer](https://github.com/cartographer-project/cartographer) (manually managed, not synced via `sync.nu`)
+- `skills/create-*`, `commands/` — from [`glittercowboy/taches-cc-resources`](https://github.com/glittercowboy/taches-cc-resources) (synced via `sync.nu`)
+
 ## Syncing
 
 This repository syncs content from external git repositories. To update:
@@ -18,15 +23,20 @@ nu bin/sync.nu
 
 ### What Gets Synced
 
-Currently syncs from `git@github.com:glittercowboy/taches-cc-resources.git`:
+From [`glittercowboy/taches-cc-resources`](https://github.com/glittercowboy/taches-cc-resources):
 
-**Directories:**
+**Directories (skills):**
 - `skills/create-agent-skills`
-- `commands/create-slash-commands`
+- `skills/create-slash-commands`
+- `skills/create-subagents`
 
-**Files:**
+**Files (commands):**
+- `commands/audit-skill.md`
+- `commands/audit-slash-command.md`
+- `commands/create-agent-skill.md`
+- `commands/create-slash-command.md`
+- `commands/create-subagent.md`
 - `commands/heal-skill.md`
-- `commands/run-prompt.md`
 
 ## Requirements
 
